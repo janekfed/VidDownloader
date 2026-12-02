@@ -54,3 +54,9 @@ Pliki MP4 zawierają obraz H.264 i dźwięk AAC, jeśli jest dostępny. Jakość
 ## Zgłaszanie problemów
 
 Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję VidDownloadera, nazwę serwisu i szczegóły błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues).
+
+## ☕ Wsparcie
+
+Jeśli EpubToDocX jest dla Ciebie przydatny, możesz wesprzeć jego rozwój, stawiając mi kawę!
+
+[![Na kofeinę](https://img.buymeacoffee.com/button-api/?text=Na%20kofein%C4%99&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
