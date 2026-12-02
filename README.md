@@ -54,3 +54,9 @@ The MP4 output uses H.264 video and AAC audio when available. The quality of the
 ## Feedback
 
 If a download fails, include your Windows version, VidDownloader version, the service you used, and the error details when [opening an issue](https://github.com/janekfed/VidDownloader/issues).
+
+## ☕ Support
+
+If you find this tool useful, consider buying me a coffee!
+
+[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
