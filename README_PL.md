@@ -15,7 +15,7 @@ VidDownloader to aplikacja dla Windows do pobierania filmów z YouTube, Instagra
 3. Uruchom `VidDownloader_v1.0_PL.cmd` dla wersji polskiej lub `VidDownloader_v1.0_EN.cmd` dla angielskiej.
 4. Pobieranie rozpocznie się automatycznie. Jeśli w schowku brakuje poprawnego linku, skopiuj go i naciśnij **Enter** w oknie programu.
 
-Filmy trafiają do systemowego folderu **Pobrane**. Jeśli folder został przeniesiony lub przekierowany, VidDownloader użyje jego aktualnej lokalizacji.
+Filmy trafiają do `Pobrane\VidDownloader`. Jeśli systemowy folder Pobrane został przeniesiony lub przekierowany, aplikacja utworzy podfolder `VidDownloader` w jego aktualnej lokalizacji.
 
 ## Najważniejsze funkcje
 
@@ -23,14 +23,16 @@ Filmy trafiają do systemowego folderu **Pobrane**. Jeśli folder został przeni
 - Obsługa filmów z YouTube, rolek z Instagrama i linków do wideo z Facebooka, w tym Facebook Watch.
 - Zapis filmów krótszych niż 20 minut jako MP4 z obrazem H.264 i dźwiękiem AAC, jeśli film ma ścieżkę audio.
 - Zapis filmów trwających co najmniej 20 minut lub o nieznanej długości jako MKV bez ponownego kodowania.
-- Automatyczne wykrywanie folderu Pobrane i dodawanie numeru do nazwy, jeśli plik o tej nazwie już istnieje.
-- Informacje o trzech etapach pracy w konsoli. Polska i angielska wersja programu.
+- Automatyczne wykrywanie systemowego folderu Pobrane i zapis filmów w jego podfolderze `VidDownloader`.
+- Ochrona istniejących plików przez dodanie numeru, gdy nazwa jest już zajęta.
+- Informacje o trzech etapach pracy w konsoli.
+- Polska i angielska wersja programu.
 
 ## Jak działa program
 
 VidDownloader używa yt-dlp do odczytania informacji o filmie i pobrania dostępnych strumieni. FFprobe sprawdza pobrany plik. FFmpeg tworzy wynikowy MP4 lub w razie potrzeby przepakowuje strumienie do MKV.
 
-Po zapisaniu filmu aplikacja otwiera folder Pobrane i zamyka się. W razie błędu okno pozostaje otwarte, żeby można było przeczytać komunikat.
+Po zapisaniu filmu aplikacja otwiera folder `Pobrane\VidDownloader` i zamyka się. W razie błędu okno pozostaje otwarte, żeby można było przeczytać komunikat.
 
 ## Prywatność i jakość wideo
 
