@@ -2,56 +2,56 @@
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-**Od skopiowanego linku do filmu zapisanego na komputerze.**
+Od skopiowanego linku do filmu w MP4 lub MKV.
 
-VidDownloader to aplikacja dla Windows do pobierania filmów z YouTube, Instagrama i Facebooka. Skopiuj link i uruchom program. Krótkie filmy zapisze jako MP4 do udostępniania, a dłuższe jako MKV.
+VidDownloader to narzędzie dla systemu Windows, które pobiera filmy z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku. Skopiuj link i uruchom program. VidDownloader dobierze format do długości filmu, zapisze plik i otworzy folder wyników.
 
 [Pobierz VidDownloader](https://github.com/janekfed/VidDownloader/releases/latest)
 
 ## Szybki start
 
-1. Pobierz `VidDownloader_v1.0_PL.zip` lub `VidDownloader_v1.0_EN.zip` z sekcji **Assets** i rozpakuj całe archiwum.
+1. Pobierz `VidDownloader_v1.0_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum.
 2. Skopiuj link do filmu do schowka.
-3. Uruchom `VidDownloader_v1.0_PL.cmd` dla wersji polskiej lub `VidDownloader_v1.0_EN.cmd` dla angielskiej.
-4. Pobieranie rozpocznie się automatycznie. Jeśli w schowku brakuje poprawnego linku, skopiuj go i naciśnij **Enter** w oknie programu.
+3. Uruchom `VidDownloader_v1.0_PL.cmd` z rozpakowanego folderu.
+4. Jeśli program poprosi o link, skopiuj go i naciśnij **Enter**.
 
-Filmy trafiają do `Pobrane\VidDownloader`. Jeśli systemowy folder Pobrane został przeniesiony lub przekierowany, aplikacja utworzy podfolder `VidDownloader` w jego aktualnej lokalizacji.
+Gotowy film znajdziesz w `Pobrane\VidDownloader`. Jeśli folder Pobrane został przeniesiony, program użyje jego aktualnej lokalizacji.
 
 ## Najważniejsze funkcje
 
-- Automatyczny start po odczytaniu linku ze schowka.
-- Obsługa filmów z YouTube, rolek z Instagrama i linków do wideo z Facebooka, w tym Facebook Watch.
-- Zapis filmów krótszych niż 20 minut jako MP4 z obrazem H.264 i dźwiękiem AAC, jeśli film ma ścieżkę audio.
-- Zapis filmów trwających co najmniej 20 minut lub o nieznanej długości jako MKV bez ponownego kodowania.
-- Automatyczne wykrywanie systemowego folderu Pobrane i zapis filmów w jego podfolderze `VidDownloader`.
-- Ochrona istniejących plików przez dodanie numeru, gdy nazwa jest już zajęta.
-- Informacje o trzech etapach pracy w konsoli.
+- Uruchamianie pobierania na podstawie linku ze schowka.
+- Zapis filmów krótszych niż 20 minut w MP4 z obrazem H.264 i dźwiękiem AAC, jeśli materiał zawiera dźwięk.
+- Zapis filmów trwających co najmniej 20 minut lub o nieznanej długości w MKV.
+- Automatyczne wykrywanie folderu Pobrane w systemie Windows.
+- Automatyczne doinstalowywanie brakujących narzędzi przez WinGet.
+- Otwieranie folderu wyników po zapisaniu pliku.
 - Polska i angielska wersja programu.
 
 ## Jak działa program
 
-VidDownloader używa yt-dlp do odczytania informacji o filmie i pobrania dostępnych strumieni. FFprobe sprawdza pobrany plik. FFmpeg tworzy wynikowy MP4 lub w razie potrzeby przepakowuje strumienie do MKV.
+VidDownloader odczytuje link ze schowka i sprawdza, czy potrzebne narzędzia są dostępne. Używa tych, które wykryje na komputerze. Jeśli brakuje yt-dlp, FFmpeg lub FFprobe, instaluje potrzebne pakiety przez WinGet. FFprobe jest częścią pakietu FFmpeg. Przy linku z YouTube program doinstalowuje również Deno, jeśli go brakuje.
 
-Po zapisaniu filmu aplikacja otwiera folder `Pobrane\VidDownloader` i zamyka się. W razie błędu okno pozostaje otwarte, żeby można było przeczytać komunikat.
+Program sprawdza długość filmu i na tej podstawie wybiera MP4 lub MKV. Po zapisaniu pliku otwiera folder wyników i się zamyka.
 
 ## Prywatność i jakość wideo
 
-Aplikacja łączy się z serwisem źródłowym, aby pobrać film. Konwersja odbywa się na Twoim komputerze, a plik wynikowy jest zapisywany lokalnie.
+Przetwarzanie wideo odbywa się na Twoim komputerze. Program korzysta z internetu, aby pobrać materiał i brakujące narzędzia. Jeśli serwis wymaga zalogowania, możesz opcjonalnie dostarczyć plik cookies z własnej sesji.
 
-MP4 jest kodowany z myślą o zgodności z aplikacjami do udostępniania. MKV zachowuje pobrane strumienie. Jakość i dostępność materiału zależą od filmu i serwisu.
+MP4 z obrazem H.264 i dźwiękiem AAC jest zgodny z wieloma odtwarzaczami i aplikacjami. Jakość zapisanego filmu zależy od materiału źródłowego.
 
 ## Wymagania
 
-- Windows 10 lub Windows 11 z Windows PowerShell 5.1.
+- Windows 10 lub Windows 11.
+- Windows PowerShell 5.1.
 - Dostęp do internetu.
-- yt-dlp, FFmpeg i FFprobe dostępne w PATH lub obok skryptu.
-- Wersja FFmpeg z filtrem `zscale` do konwersji HDR na SDR przy tworzeniu MP4.
+- Działający WinGet (Instalator aplikacji), jeśli brakuje któregoś z potrzebnych narzędzi.
 
 ## Oprogramowanie zewnętrzne
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) odczytuje informacje o filmie i pobiera strumienie.
-- [FFmpeg i FFprobe](https://ffmpeg.org/) konwertują, przepakowują i sprawdzają pliki wideo.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) pobiera materiały z obsługiwanych linków.
+- [FFmpeg i FFprobe](https://ffmpeg.org/) przetwarzają obraz i dźwięk oraz odczytują informacje o plikach multimedialnych.
+- [Deno](https://deno.com/) zapewnia środowisko JavaScript używane przez yt-dlp przy obsłudze YouTube.
 
 ## Zgłaszanie problemów
 
-Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję VidDownloadera, serwis źródłowy i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues/new).
+Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję VidDownloadera, nazwę serwisu i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues).
