@@ -15,7 +15,7 @@ VidDownloader is a Windows app for downloading videos from YouTube, Instagram, a
 3. Run `VidDownloader_v1.0_EN.cmd` for English or `VidDownloader_v1.0_PL.cmd` for Polish.
 4. The download starts automatically. If the clipboard has no valid link, copy one and press **Enter** in the app window.
 
-Videos are saved in your Windows Downloads folder. If you moved or redirected it, VidDownloader uses its current location.
+Videos are saved in `Downloads\VidDownloader`. If you moved or redirected your Windows Downloads folder, the app creates the `VidDownloader` subfolder in its current location.
 
 ## Key Features
 
@@ -23,14 +23,16 @@ Videos are saved in your Windows Downloads folder. If you moved or redirected it
 - Handle YouTube videos, Instagram Reels, and Facebook video links, including Facebook Watch.
 - Save videos under 20 minutes as MP4 with H.264 video and AAC audio when an audio track is available.
 - Save videos of 20 minutes or longer, or with an unknown duration, as MKV without re-encoding.
-- Find the Downloads folder automatically and add a number if a filename is already in use.
-- Follow the download and conversion in a console with three stages. Choose an English or Polish edition.
+- Find the Windows Downloads folder automatically and save videos in its `VidDownloader` subfolder.
+- Preserve existing files by adding a number when a filename is already in use.
+- Follow the three stages of processing in the console.
+- Use the application in English or Polish.
 
 ## How It Works
 
 VidDownloader uses yt-dlp to read the video details and download the available streams. FFprobe inspects the downloaded file. FFmpeg creates the final MP4 or repackages the streams into MKV when needed.
 
-After saving the video, the app opens Downloads and closes. If something fails, the window stays open so you can read the error.
+After saving the video, the app opens `Downloads\VidDownloader` and closes. If something fails, the window stays open so you can read the error.
 
 ## Privacy and Video Quality
 
