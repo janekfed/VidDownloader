@@ -2,58 +2,59 @@
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-From a copied link to an MP4 or MKV video.
+**From a copied link to an MP4 or MKV video.**
 
-VidDownloader is a Windows utility for downloading videos from supported YouTube, Instagram Reels, and Facebook links. Copy a link and launch the app. It saves the video and opens the results folder when it’s done.
+VidDownloader downloads videos from supported YouTube, Instagram Reels, and Facebook links on Windows. It selects MP4 or MKV based on the video’s duration.
 
 [Download VidDownloader](https://github.com/janekfed/VidDownloader/releases/latest)
 
 ## Quick Start
 
-1. Download `VidDownloader_v1.1_EN.zip` from **Assets** and extract the entire archive.
-2. Copy the video link to your clipboard.
-3. Run `VidDownloader_v1.1_EN.vbs`. If Windows blocks VBS, run `VidDownloader_v1.1_EN.cmd`.
-4. If the window asks for a link, copy one and press **Enter**.
+1. Download `VidDownloader_v1.2_EN.zip` from **Assets** and extract the entire archive into the folder where you want to keep the app.
+2. Run `Create shortcut with icon.cmd`. It creates an **VidDownloader** shortcut in the app folder and on the Desktop, then removes itself.
+3. Copy a video link and open the shortcut. Processing starts automatically.
+4. If the app is already waiting for a link, copy the link and press **Enter** in the window.
 
-Videos are saved in `Downloads\VidDownloader`. If you’ve moved the Windows Downloads folder, the app uses its current location.
+Results appear in `Downloads\VidDownloader`. The app uses the current location of your Windows Downloads folder, including if you’ve moved it.
 
-## Key Features
+## Desktop Window
 
-- Start from a link copied to the clipboard.
-- Save videos under 20 minutes as MP4 with H.264 video and AAC audio when available.
-- Save videos that are 20 minutes or longer, or have an unknown duration, as MKV.
-- Follow the status, progress bar, and scrollable details in the app window.
-- Detect the Downloads folder and install missing tools automatically.
-- Use the app in English or Polish.
+![VidDownloader desktop window preview in English](docs/screenshots/main-en.png)
 
-## How It Works
+*Illustrative preview based on the application layout.*
 
-VidDownloader checks for yt-dlp, FFmpeg, and FFprobe before downloading. It uses tools it finds and installs missing packages through WinGet. FFprobe comes with FFmpeg. For YouTube links, the app also installs Deno if it’s missing.
+| What you see | What it shows |
+| --- | --- |
+| Status | The current stage or a prompt to copy a link. |
+| Progress bar | Activity and progress when measurable. |
+| Scrollable details | Processing messages and error details you can copy. |
 
-The app selects MP4 or MKV based on the video’s duration. After saving the file, it opens the results folder and closes. If an error occurs, the window stays open so you can copy the details.
+The window always uses a dark theme. It closes after a successful run and opens the results folder. If processing fails, the window stays open so you can read the error.
 
-## Privacy and Video Quality
+## Video Output
 
-Video processing runs on your computer. The app uses the internet to retrieve media and download missing tools. If a service requires sign-in, you can optionally supply a cookies file from your own session.
+| Video duration | Output | Processing |
+| --- | --- | --- |
+| Under 20 minutes | MP4 | Encodes H.264 video and stereo AAC audio when an audio track is available. |
+| 20 minutes or longer, or unknown | MKV | Keeps the downloaded MKV or moves its streams into an MKV container without re-encoding them in the final step. |
 
-The MP4 output uses H.264 video and AAC audio when available. The quality of the saved video depends on the source.
+VidDownloader uses the duration of the downloaded file when available and falls back to the source metadata. When encoding MP4, it converts video marked as PQ or HLG to SDR. If you supply your own FFmpeg build, it needs the `zscale` filter for this conversion.
 
-## Requirements
+The filename includes the video title and a resolution label. If the resulting name is already in use, the app adds a number. Video processing runs locally.
 
-- Windows 10 or Windows 11 with Windows PowerShell 5.1.
-- Internet access.
-- A working WinGet installation (App Installer) if a required tool is missing.
-- Windows Script Host for the VBS launcher. The ZIP also includes a CMD launcher.
+## Setup and Requirements
 
-## Third-Party Software
+Windows 10 or 11 with Windows PowerShell 5.1 and internet access. A working WinGet installation (App Installer) is needed if a download tool is missing.
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) retrieves media from supported links.
-- [FFmpeg and FFprobe](https://ffmpeg.org/) process media and read its properties.
-- [Deno](https://deno.com/) provides the JavaScript runtime used by yt-dlp for YouTube.
+The app uses installed copies of [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg with FFprobe](https://ffmpeg.org/) when available. It installs missing packages through WinGet, including [Deno](https://deno.com/) if needed for a YouTube link.
+
+Keep the `VidDownloader_Data` folder next to the shortcut setup file when you extract the ZIP. If you move the app later, run the versioned CMD file inside `VidDownloader_Data` from the new location to refresh the shortcuts.
+
+If a service requires sign-in, you can optionally place a cookies file from your own session in the main app folder. Use `www.youtube.com_cookies.txt`, `www.instagram.com_cookies.txt`, or `www.facebook.com_cookies.txt` as appropriate.
 
 ## Feedback
 
-If a download fails, include your Windows version, VidDownloader version, the service you used, and the error details when [opening an issue](https://github.com/janekfed/VidDownloader/issues).
+Include your Windows version, the VidDownloader version, the service name, and the error details when [opening an issue](https://github.com/janekfed/VidDownloader/issues).
 
 ## ☕ Support
 

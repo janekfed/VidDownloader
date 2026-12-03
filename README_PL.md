@@ -2,58 +2,59 @@
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-Od skopiowanego linku do filmu w MP4 lub MKV.
+**Od skopiowanego linku do filmu w MP4 lub MKV.**
 
-VidDownloader to narzędzie dla systemu Windows, które pobiera filmy z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku. Skopiuj link i uruchom program. VidDownloader zapisze film i otworzy folder wyników.
+VidDownloader pobiera filmy z obsługiwanych linków do YouTube, rolek na Instagramie i filmów na Facebooku. Dobiera format MP4 lub MKV na podstawie długości filmu.
 
 [Pobierz VidDownloader](https://github.com/janekfed/VidDownloader/releases/latest)
 
 ## Szybki start
 
-1. Pobierz `VidDownloader_v1.1_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum.
-2. Skopiuj link do filmu do schowka.
-3. Uruchom `VidDownloader_v1.1_PL.vbs`. Jeśli Windows blokuje VBS, uruchom `VidDownloader_v1.1_PL.cmd`.
-4. Jeśli okno poprosi o link, skopiuj go i naciśnij **Enter**.
+1. Pobierz `VidDownloader_v1.2_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum do folderu, w którym chcesz trzymać program.
+2. Uruchom `Utwórz skrót z ikoną.cmd`. Plik utworzy skrót **VidDownloader** w folderze programu i na Pulpicie, po czym sam się usunie.
+3. Skopiuj link do filmu i otwórz skrót. Program rozpocznie pracę automatycznie.
+4. Jeśli aplikacja już czeka na link, skopiuj go i naciśnij **Enter** w oknie programu.
 
-Filmy trafiają do `Pobrane\VidDownloader`. Jeśli folder Pobrane został przeniesiony, program użyje jego aktualnej lokalizacji.
+Gotowe pliki znajdziesz w `Pobrane\VidDownloader`. Program wykrywa bieżącą lokalizację folderu Pobrane, także po jego przeniesieniu.
 
-## Najważniejsze funkcje
+## Okno aplikacji
 
-- Pobieranie na podstawie linku ze schowka.
-- Zapis filmów krótszych niż 20 minut w MP4 z obrazem H.264 i dźwiękiem AAC, jeśli materiał zawiera dźwięk.
-- Zapis filmów trwających co najmniej 20 minut lub o nieznanej długości w MKV.
-- Okno ze statusem, paskiem postępu i przewijanymi komunikatami.
-- Automatyczne wykrywanie folderu Pobrane i doinstalowywanie brakujących narzędzi.
-- Polska i angielska wersja programu.
+![Podgląd polskiego okna VidDownloader](docs/screenshots/main-pl.png)
 
-## Jak działa program
+*Podgląd przygotowany na podstawie układu aplikacji.*
 
-Przed pobraniem VidDownloader sprawdza dostępność yt-dlp, FFmpeg i FFprobe. Używa wykrytych narzędzi, a brakujące pakiety instaluje przez WinGet. FFprobe jest częścią pakietu FFmpeg. Przy linku z YouTube program doinstalowuje również Deno, jeśli go brakuje.
+| Element | Co pokazuje |
+| --- | --- |
+| Status | Bieżący etap pracy lub prośbę o skopiowanie linku. |
+| Pasek postępu | Trwającą pracę, a gdy da się ją zmierzyć, także postęp. |
+| Przewijane szczegóły | Komunikaty z przebiegu działania i szczegóły błędów, które można skopiować. |
 
-Program wybiera MP4 lub MKV na podstawie długości filmu. Po zapisaniu pliku otwiera folder wyników i się zamyka. W razie błędu okno zostaje otwarte, żeby można było skopiować szczegóły.
+Okno zawsze używa ciemnego motywu. Po udanym zapisie program otwiera folder wyników i się zamyka. W razie błędu okno pozostaje otwarte z jego szczegółami.
 
-## Prywatność i jakość wideo
+## Zapis filmu
 
-Przetwarzanie wideo odbywa się na Twoim komputerze. Program korzysta z internetu, aby pobrać materiał i brakujące narzędzia. Jeśli serwis wymaga zalogowania, możesz opcjonalnie dostarczyć plik cookies z własnej sesji.
+| Długość filmu | Format | Przetwarzanie |
+| --- | --- | --- |
+| Poniżej 20 minut | MP4 | Kodowanie obrazu H.264 i dźwięku AAC stereo, jeśli materiał ma ścieżkę audio. |
+| Co najmniej 20 minut lub nieznana | MKV | Zapis pobranego MKV lub przepakowanie strumieni do MKV bez ponownego kodowania na ostatnim etapie. |
 
-Pliki MP4 zawierają obraz H.264 i dźwięk AAC, jeśli jest dostępny. Jakość zapisanego filmu zależy od materiału źródłowego.
+VidDownloader w pierwszej kolejności odczytuje długość pobranego pliku. W razie potrzeby korzysta z metadanych źródła. Przy zapisie MP4 konwertuje do SDR obraz oznaczony jako PQ lub HLG. Jeśli używasz własnego FFmpeg, do tej konwersji potrzebny jest filtr `zscale`.
 
-## Wymagania
+Nazwa pliku zawiera tytuł filmu i oznaczenie rozdzielczości. Jeśli nazwa jest już zajęta, program dopisuje numer. Przetwarzanie odbywa się na Twoim komputerze.
 
-- Windows 10 lub Windows 11 z Windows PowerShell 5.1.
-- Dostęp do internetu.
-- Działający WinGet (Instalator aplikacji), jeśli brakuje potrzebnego narzędzia.
-- Windows Script Host do uruchomienia pliku VBS. Archiwum zawiera również plik startowy CMD.
+## Konfiguracja i wymagania
 
-## Oprogramowanie zewnętrzne
+Windows 10 lub 11 z Windows PowerShell 5.1 i dostępem do internetu. Działający WinGet (Instalator aplikacji) jest potrzebny, jeśli brakuje narzędzia do pobierania.
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) pobiera materiały z obsługiwanych linków.
-- [FFmpeg i FFprobe](https://ffmpeg.org/) przetwarzają materiały i odczytują ich parametry.
-- [Deno](https://deno.com/) zapewnia środowisko JavaScript używane przez yt-dlp przy obsłudze YouTube.
+Aplikacja korzysta z dostępnych instalacji [yt-dlp](https://github.com/yt-dlp/yt-dlp) oraz [FFmpeg z FFprobe](https://ffmpeg.org/). Brakujące pakiety instaluje przez WinGet. Przy obsłudze linku z YouTube doinstalowuje również [Deno](https://deno.com/), jeśli go brakuje.
+
+Po rozpakowaniu ZIP pozostaw folder `VidDownloader_Data` obok pliku tworzącego skrót. Jeśli później przeniesiesz aplikację, uruchom wersjonowany plik CMD z folderu `VidDownloader_Data` w nowej lokalizacji, aby odświeżyć skróty.
+
+Jeśli serwis wymaga zalogowania, możesz opcjonalnie umieścić plik cookies z własnej sesji w głównym folderze programu. Użyj nazwy `www.youtube.com_cookies.txt`, `www.instagram.com_cookies.txt` lub `www.facebook.com_cookies.txt`, zależnie od serwisu.
 
 ## Zgłaszanie problemów
 
-Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję VidDownloadera, nazwę serwisu i szczegóły błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues).
+Podaj wersję Windows, wersję VidDownloader, nazwę serwisu i szczegóły błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues).
 
 ## ☕ Wsparcie
 
